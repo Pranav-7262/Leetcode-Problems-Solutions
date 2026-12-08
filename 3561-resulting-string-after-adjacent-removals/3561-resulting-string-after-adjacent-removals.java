@@ -1,24 +1,21 @@
 class Solution {
     public String resultingString(String s) {
-        Stack<Character> stack = new Stack<>();
+        
         StringBuilder sb = new StringBuilder();
         for(int i=0;i<s.length();i++) {
-            if(!stack.isEmpty()) {
-                if((Math.abs(stack.peek() -  s.charAt(i)) == 1 ) || (Math.abs(stack.peek() -  s.charAt(i)) == 25) ) {
-                    stack.pop();
-                }else {
-                 stack.push(s.charAt(i));   
+            if(sb.length() > 0) {
+                char prev = sb.charAt(sb.length()-1);
+                int diff = Math.abs(prev - s.charAt(i));
+                if(diff == 1 || diff == 25) {
+                    sb.deleteCharAt(sb.length()-1);
+                    continue;
                 }
-            }else {
-                stack.push(s.charAt(i));
             }
+                sb.append(s.charAt(i));
         }
-        if(stack.isEmpty()) return "";
-        while(!stack.isEmpty()) {
-            sb.append(stack.pop());
-        }
+     
 
-        return sb.reverse().toString();
+        return sb.toString();
 
     }
 }
